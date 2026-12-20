@@ -1,7 +1,8 @@
-# Portfolio — local mirror of therishithakor.com
+# Anurudh Singh — Portfolio
 
-A self-contained, offline-running copy of **https://therishithakor.com/** (the site `/home` redirects to),
-with every page, image, video, font and animation kept intact.
+A self-contained static portfolio for Anurudh Singh, featuring work in web and app development,
+UI/UX design, graphic design, and photography. It includes an interactive home page and five
+standalone portfolio rooms, with the required images, videos, fonts, and scripts stored locally.
 
 ## Run it
 
@@ -10,13 +11,14 @@ cd C:\Users\ANURUDH\Projects\portfolio
 python serve.py            # -> http://127.0.0.1:4173/
 ```
 
-`serve.py` is a tiny static server (no dependencies) that also:
+`serve.py` is a small Python static server (no dependencies) that also:
 
-- rewrites the clean routes `/home`, `/work`, `/my-story` to the single-page `index.html`
+- serves the clean routes `/home`, `/work`, and `/my-story` from `index.html`
 - serves the right MIME types for `.mjs`, `.webp`, `.woff2`, `.mp4`, `.glb`
 - disables caching so edits show immediately
 
-Python 3 only; nothing is fetched from the internet.
+Python 3 is the only requirement. The local site uses its included assets and does not need a
+remote backend.
 
 > A plain static server (e.g. `python -m http.server` in this folder) also works for browsing, but
 > refreshing while the address bar reads `/work` or `/my-story` needs `serve.py` (or Netlify-style
@@ -46,26 +48,24 @@ Python 3 only; nothing is fetched from the internet.
 - **Hire me**: 5-step questionnaire; step 1 auto-advances when you pick with the mouse. On localhost it finishes with **Write the email** (opens a pre-filled `mailto:`), not a server post.
 - **Menu** (top left), **story timeline**, **back-to-top**, **Privacy & credits** in the footer.
 
-## Changes from the live site
+## Local behavior and deployment notes
 
-Only host-specific / third-party pieces were removed so the copy is self-contained:
-
-- Netlify HUD script injected after `</html>` — removed from every page.
-- Google Analytics consent banner + `gtag` bootstrap (`G-12PNLHKGHK`) — removed from every page. (The legal page keeps its original wording about analytics; no analytics code ships here.)
-- `live.js` (which fetched live room content from Supabase) — replaced by a local stub that returns the content baked into each page. `photographer/photos.js` is local too.
-- Absolute `/favicon.ico`, `/icon-192.png`, `/apple-touch-icon.png`, `/legal/` links on subpages were rewritten to `../…` so the site works at a domain root or in any subfolder. The main page keeps root-absolute icon links because it updates the address bar to `/home`, `/work`, `/my-story`.
-- `og.jpg`, `icon-512.png` and canonical/JSON-LD URLs still point at `therishithakor.com` (metadata only, nothing is fetched).
-- `/legal/licenses.txt` was mirrored from the live site.
-- The contact form keeps `data-netlify="true"` markup; locally `FORM_LIVE` is false (hostname check), so it opens `mailto:rishithakor218@gmail.com` instead of posting.
-
-Everything else — markup, CSS, scripts, animations, copy and media — is kept from the public pages apart from the removals and path rewrites listed above. The contact email (`rishithakor218@gmail.com`) is assembled in JavaScript on the live site and is unchanged here.
+- `live.js` and `photographer/photos.js` use local content; browsing does not require the live site's
+  content service.
+- On localhost, the contact questionnaire opens a pre-filled email instead of submitting to a
+  server. Configure the form integration before deploying if you want server-side submissions.
+- Some canonical, Open Graph, and structured-data URLs still refer to `therishithakor.com`.
+  Update those metadata URLs if deploying this portfolio under a different domain.
+- Third-party library and asset credits are listed in `legal/licenses.txt`.
 
 ## Rebuilding pages (optional)
 
-If you edit `src/build_site.py` or re-run the mirror:
+If you edit `src/build_site.py` or need to regenerate the site:
 
 ```powershell
-python src\mirror.py            # only needed to re-download missing assets from the live site
+python src\mirror.py            # re-download source pages/assets when needed
 python src\fetch_three_extra.py # re-walk vendor/three ES-module imports
 python src\build_site.py        # regenerate index.html, room pages, live.js stub, route fallbacks
 ```
+
+The mirror and build scripts are optional; they are not needed to run the portfolio locally.
