@@ -90,7 +90,7 @@ check_clean(f"ability-card/index.html (hud removed x{k_hud})", s)
 # ---------------- clean-route fallbacks for plain static servers ----------------
 REDIRECT = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rishi Thakor</title>
+<title>Anurudh Singh</title>
 <meta http-equiv="refresh" content="0; url={target}">
 <script>location.replace({target_js} + (location.hash && location.hash !== '#{hash}' ? location.hash : ''));</script>
 </head><body><a href="{target}">Continue</a></body></html>

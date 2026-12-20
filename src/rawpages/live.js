@@ -1,4 +1,4 @@
-// Keeps the rooms in step with Rishi's portfolio manager without a rebuild.
+// Keeps the rooms in step with Anurudh's portfolio manager without a rebuild.
 // Each room starts from the copy baked in at build time (so it paints instantly and works offline).
 // If a newer published copy exists it is used: straight away when this browser has seen it before,
 // otherwise the page fetches it, keeps it, and reloads once.
