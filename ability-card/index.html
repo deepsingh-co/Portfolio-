@@ -7105,6 +7105,7 @@ async function init() {
   composer.addPass(finish);
   setupInput();
   addEventListener("resize", layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe($("scene"));
   layout();
   window.__holo = {
     ready: false,
@@ -7400,8 +7401,9 @@ function renderAll(force = true) {
   composer.render();
 }
 function layout() {
+  const W = Math.max(1, innerWidth), H = Math.max(1, innerHeight);
   if (renderer.getPixelRatio() !== cardRatio()) renderer.setPixelRatio(cardRatio());
-  const W = innerWidth, H = innerHeight, pr = renderer.getPixelRatio();
+  const pr = renderer.getPixelRatio();
   renderer.setSize(W, H);
   composer.setPixelRatio(pr);
   composer.setSize(W, H);
