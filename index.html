@@ -2886,7 +2886,7 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
     if (useLite){ showLite(); return; }
     frame = document.createElement('iframe');
     frame.title = "Anurudh Singh's ability card";
-    frame.setAttribute('sandbox', 'allow-scripts');   // the claude.ai viewer only loads its own files into a same-origin frame
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');   // keep same-origin so mobile viewports size full-screen instead of OOPIF scaling
     frame.loading = 'eager';
     if (window.__ONEFILE && window.__ONEFILE.holo) frame.srcdoc = window.__ONEFILE.holo; else frame.src = SRC;
     layer.appendChild(frame);
