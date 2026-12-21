@@ -70,7 +70,7 @@ html.pre .bar,html.pre .hint,html.out .bar,html.out .hint{opacity:0;transition-d
 .chip--title small{font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--fg-rgb),.55)}
 .hint{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:10;translate:-50% 0;transition:opacity .6s ease}
 .hint.gone{opacity:0;pointer-events:none}
-@media (max-width:560px){ .chip--title small{display:none} .chip{height:40px;padding:0 14px;font-size:13px} }
+@media (max-width:560px){ .chip--title small{display:none} .chip{height:40px;padding:0 14px;font-size:13px} .lb__nav{top:auto;bottom:max(20px,env(safe-area-inset-bottom));translate:none} }
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--scrim);opacity:0;transition:opacity .35s ease}
@@ -491,6 +491,9 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
   document.getElementById('lbPrev').onclick = () => step(-1);
   document.getElementById('lbNext').onclick = () => step(1);
   lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  let lx0 = 0, ly0 = 0;
+  lb.addEventListener('touchstart', e => { lx0 = e.touches[0].clientX; ly0 = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - lx0, dy = e.changedTouches[0].clientY - ly0; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1); }, { passive: true });
 
   function leave(){
     if (EMBED) parent.postMessage({ wall: 'close' }, location.origin === 'null' ? '*' : location.origin);

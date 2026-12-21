@@ -32,7 +32,7 @@ html.embed.out .glow{opacity:1;visibility:visible;transition:opacity .4s ease}
 .chip{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(var(--fg-rgb),.14);font-size:14px;font-weight:500;cursor:pointer;transition:background .25s}
 .chip:hover{background:rgba(var(--fg-rgb),.05)}
 .intro{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-bottom:9vh}
-.intro h1{white-space:nowrap;font-size:clamp(34px,8.2vw,104px);font-weight:600;letter-spacing:-.025em;line-height:.95}
+.intro h1{white-space:normal;text-wrap:balance;font-size:clamp(30px,8.2vw,104px);font-weight:600;letter-spacing:-.025em;line-height:.95}
 .intro p{max-width:52ch;font-size:17px;line-height:1.55;color:rgba(var(--fg-rgb),.68)}
 .intro .how{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .intro .how i{display:block;width:34px;height:1px;background:currentColor;opacity:.6}
@@ -99,12 +99,17 @@ html.embed.out .glow{opacity:1;visibility:visible;transition:opacity .4s ease}
 .lb__dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}.lb__dots i.on{background:#fff}
 @media (max-width:767.98px){.lb__nav{display:none}.lb__stage{padding:0 12px}}
 
+@media (max-width:1023.98px){
+  .w-name{font-size:clamp(32px,7.5vw,56px);white-space:normal}
+}
 @media (max-width:767.98px){
   .w-head{gap:6px}
-  .w-name{font-size:clamp(34px,11vw,52px);white-space:normal}
+  .w-name{font-size:clamp(30px,10.5vw,48px);white-space:normal}
   .w-desc{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .w-tags{display:none}
   .track{gap:22px;padding-inline:20px}
+}
+@media (max-width:639.98px){
+  .w-tags{display:none}
 }
 @media (prefers-reduced-motion:reduce){.paper,.lb__stage img{transition:none}}
 
@@ -123,7 +128,7 @@ html.embed.out .glow{opacity:1;visibility:visible;transition:opacity .4s ease}
 .rn__menu{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.75rem;padding:0 1.05rem 0 .95rem;font:500 .9375rem/1 'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;border-radius:999px;border:1px solid rgba(var(--fg-rgb),.12);background:none;color:var(--fg);cursor:pointer}
 .rn__menu svg{width:1.1rem;height:1.1rem}
 /* ---------- the menu, full screen, on small screens ---------- */
-.rn__panel{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;
+.rn__panel{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;overflow-y:auto;
   padding:max(1rem,env(safe-area-inset-top)) max(1.25rem,env(safe-area-inset-right)) max(1.5rem,env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left));
   background:var(--bg);color:var(--fg);visibility:hidden;opacity:0;
   transition:opacity .4s cubic-bezier(.4,0,.2,1),visibility 0s linear .4s}
@@ -213,6 +218,7 @@ body{margin:0}
   font:inherit;font-size:1rem;font-weight:500;cursor:pointer;transition:background .25s}
 .sf__ghost:hover{background:rgba(var(--sf-rgb),.07)}
 .sf__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 1.5rem;margin-top:5rem;padding-top:2.5rem;border-top:1px solid rgba(var(--sf-rgb),.12)}
+@media (max-width:767.98px){.sf__cols>div:first-child{grid-column:1/-1}}
 @media (min-width:768px){.sf__cols{grid-template-columns:2fr 1fr 1fr}}
 .sf__cols h3{margin-bottom:1rem;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(var(--sf-rgb),.66)}
 .sf__cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
@@ -589,7 +595,7 @@ function layout(){
   const vh = innerHeight - nav;
   worlds.forEach(w => {
     const head = w.el.querySelector('.w-head').offsetHeight;
-    const ph = Math.max(150, Math.min(vh - head - (innerWidth < 768 ? 110 : 150), innerWidth < 768 ? 420 : 560));
+    const ph = Math.max(150, Math.min(vh - head - (innerWidth < 768 ? 125 : 155), innerWidth < 768 ? 420 : 560));
     w.el.style.setProperty('--ph', ph + 'px');
     w.prints.forEach(p => { const img = p.el.querySelector('img'); img.style.width = (ph - 30) * (+p.el.style.getPropertyValue('--ar')) + 'px'; });
     // stop exactly when the last print is fully in view (the wire itself runs off both edges, so it doesn't count)
